@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ciifsx1smeu1d"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dk56d"]
+
+[node name="Node2D" type="Node2D" unique_id=346961241]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1821762804]
+position = Vector2(3.2500005, -2.25)
+scale = Vector2(7.500001, 5.5)
+texture = SubResource("PlaceholderTexture2D_dk56d")
