@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://8cs7vhwixyvr" path="res://assets/sprite/player/Alien_Jump_Motion.png" id="4_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://s1wxjgno8lme" path="res://assets/sprite/player/Alien_Sing.png" id="5_h17s1"]
 [ext_resource type="Texture2D" uid="uid://ikumufvl0886" path="res://assets/sprite/player/Alien_Walk.png" id="6_je7p5"]
+[ext_resource type="PackedScene" uid="uid://cyjpklqwtsmky" path="res://scenes/sing_ui.tscn" id="8_qek5x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3hgsd"]
 radius = 24.0
@@ -133,7 +134,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kvlxm")
 }],
-"loop": 0,
+"loop": false,
 "name": &"game_over",
 "speed": 6.0
 }, {
@@ -150,7 +151,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3j4b4")
 }],
-"loop": 1,
+"loop": true,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -167,7 +168,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_007i1")
 }],
-"loop": 0,
+"loop": false,
 "name": &"jump",
 "speed": 8.0
 }, {
@@ -178,7 +179,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j4nxn")
 }],
-"loop": 1,
+"loop": true,
 "name": &"jump_motion",
 "speed": 6.0
 }, {
@@ -192,7 +193,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_iqsei")
 }],
-"loop": 1,
+"loop": true,
 "name": &"sing",
 "speed": 5.0
 }, {
@@ -215,7 +216,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kxw46")
 }],
-"loop": 1,
+"loop": true,
 "name": &"walk",
 "speed": 10.0
 }]
@@ -229,9 +230,11 @@ position = Vector2(0, 8)
 shape = SubResource("CapsuleShape2D_3hgsd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=570427661]
-scale = Vector2(0.567, 0.5)
+z_index = 5
+position = Vector2(0, 7)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_0pdi3")
-animation = &"idle"
+animation = &"sing"
 autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=779014942]
@@ -243,3 +246,5 @@ limit_right = 3840
 limit_bottom = 1080
 limit_smoothed = true
 position_smoothing_enabled = true
+
+[node name="singInput" parent="." unique_id=1088815204 instance=ExtResource("8_qek5x")]
