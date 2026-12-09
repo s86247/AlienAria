@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cyjpklqwtsmky"]
+
+[ext_resource type="Script" uid="uid://2ov1wj2rm8tr" path="res://control.gd" id="1_1ouja"]
+[ext_resource type="Texture2D" uid="uid://d2xvux8t405pt" path="res://assets/sprite/objects/note_blue.png" id="2_ch8ca"]
+[ext_resource type="Texture2D" uid="uid://dsqlkogj4pxbt" path="res://assets/sprite/objects/musicsheet.png" id="2_numnv"]
+[ext_resource type="Texture2D" uid="uid://dq5ft2ggesa5k" path="res://assets/sprite/objects/note_green.png" id="3_numnv"]
+[ext_resource type="Texture2D" uid="uid://cv5hbud0vqq7l" path="res://assets/sprite/objects/note_pink.png" id="4_wfp3n"]
+[ext_resource type="Texture2D" uid="uid://dgojvfmnevnwf" path="res://assets/sprite/objects/note_purple.png" id="5_vqfat"]
+
+[node name="singInput" type="Control" unique_id=1088815204]
+layout_mode = 3
+anchor_right = 0.15
+anchor_bottom = 0.135
+offset_left = -81.0
+offset_top = -131.0
+offset_right = 896.2
+offset_bottom = 363.52
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.15, 0.15)
+script = ExtResource("1_1ouja")
+
+[node name="MusicSheet" type="TextureRect" parent="." unique_id=80044683]
+layout_mode = 0
+offset_right = 1148.0
+offset_bottom = 581.0
+texture = ExtResource("2_numnv")
+
+[node name="NoteBox" type="Control" parent="." unique_id=471212136]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 583.0
+
+[node name="NoteBlue" type="Sprite2D" parent="." unique_id=1151231601]
+position = Vector2(320, 115)
+texture = ExtResource("2_ch8ca")
+
+[node name="NoteGreen" type="Sprite2D" parent="." unique_id=1000433335]
+position = Vector2(533.333, 115)
+texture = ExtResource("3_numnv")
+
+[node name="NotePink" type="Sprite2D" parent="." unique_id=557677314]
+position = Vector2(746.667, 115)
+texture = ExtResource("4_wfp3n")
+
+[node name="NotePurple" type="Sprite2D" parent="." unique_id=567311019]
+position = Vector2(960, 115)
+texture = ExtResource("5_vqfat")

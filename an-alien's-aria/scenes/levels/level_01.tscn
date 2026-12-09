@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://b7kuvgmvk3xpl"]
+
+[ext_resource type="PackedScene" uid="uid://cquybiu4qai65" path="res://scenes/player/player.tscn" id="1_bpt1m"]
+[ext_resource type="PackedScene" uid="uid://cooai1c8rpxyr" path="res://scenes/enemies/guard.tscn" id="3_2djvx"]
+[ext_resource type="Script" uid="uid://l8l60yadr8d6" path="res://scripts/guard_level.gd" id="3_guard_level"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3hgsd"]
+size = Vector2(1920, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pdi3"]
+size = Vector2(32, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbvna"]
+size = Vector2(32, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4lj41"]
+size = Vector2(1280, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2k3k"]
+size = Vector2(2432, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j60wy"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpt1m"]
+size = Vector2(256, 32)
+
+[node name="Level01" type="Node2D" unique_id=399528704]
+script = ExtResource("3_guard_level")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1471457438]
+position = Vector2(960, 1000)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=451889924]
+shape = SubResource("RectangleShape2D_3hgsd")
+disabled = true
+
+[node name="Player" parent="." unique_id=421321745 instance=ExtResource("1_bpt1m")]
+
+[node name="Boundaries" type="Node2D" parent="." unique_id=14605452]
+
+[node name="LeftWall" type="StaticBody2D" parent="Boundaries" unique_id=1531412330]
+position = Vector2(-16, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftWall" unique_id=1218916191]
+shape = SubResource("RectangleShape2D_0pdi3")
+
+[node name="RightWall" type="StaticBody2D" parent="Boundaries" unique_id=2127031766]
+position = Vector2(3720, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightWall" unique_id=1548129268]
+shape = SubResource("RectangleShape2D_tbvna")
+
+[node name="Geometry" type="Node2D" parent="." unique_id=357133309]
+
+[node name="Ground_A" type="StaticBody2D" parent="Geometry" unique_id=1494819982]
+position = Vector2(640, 1020)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground_A" unique_id=597962248]
+shape = SubResource("RectangleShape2D_4lj41")
+debug_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="Geometry/Ground_A" unique_id=1163580095]
+color = Color(0.73104674, 0.32175955, 0.6547217, 1)
+polygon = PackedVector2Array(-640, -60, 640, -60, 640, 60, -640, 60)
+
+[node name="Ground_B" type="StaticBody2D" parent="Geometry" unique_id=2031409264]
+position = Vector2(2624, 1020)
+
+[node name="Polygon2D" type="Polygon2D" parent="Geometry/Ground_B" unique_id=827806258]
+color = Color(0.7247106, 0.40406692, 0.26539668, 1)
+polygon = PackedVector2Array(-1216, -60, 1216, -60, 1216, 60, -1216, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground_B" unique_id=523183026]
+shape = SubResource("RectangleShape2D_n2k3k")
+
+[node name="Obstacle" type="StaticBody2D" parent="Geometry" unique_id=239605566]
+position = Vector2(640, 928)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Obstacle" unique_id=376354196]
+shape = SubResource("RectangleShape2D_j60wy")
+
+[node name="Polygon2D" type="Polygon2D" parent="Geometry/Obstacle" unique_id=881757742]
+color = Color(0.66847456, 0.3769764, 0.6605104, 1)
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Platform_01" type="StaticBody2D" parent="Geometry" unique_id=97282645]
+position = Vector2(1728, 880)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform_01" unique_id=1467388163]
+shape = SubResource("RectangleShape2D_bpt1m")
+
+[node name="Polygon2D" type="Polygon2D" parent="Geometry/Platform_01" unique_id=1452339443]
+color = Color(0.7835983, 0.35342664, 0.2714287, 1)
+polygon = PackedVector2Array(-128, -16, 128, -16, 128, 16, -128, 16)
+
+[node name="Platform_02" type="StaticBody2D" parent="Geometry" unique_id=1407590941]
+position = Vector2(2112, 800)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform_02" unique_id=342750350]
+shape = SubResource("RectangleShape2D_bpt1m")
+
+[node name="Polygon2D" type="Polygon2D" parent="Geometry/Platform_02" unique_id=1663074059]
+color = Color(0.5051792, 0.52755094, 0.20468897, 1)
+polygon = PackedVector2Array(-128, -16, 128, -16, 128, 16, -128, 16)
+
+[node name="Platform_03" type="StaticBody2D" parent="Geometry" unique_id=289801828]
+position = Vector2(2496, 880)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform_03" unique_id=861286559]
+shape = SubResource("RectangleShape2D_bpt1m")
+
+[node name="Polygon2D" type="Polygon2D" parent="Geometry/Platform_03" unique_id=162606618]
+color = Color(0.58118176, 0.39326838, 0.8001256, 1)
+polygon = PackedVector2Array(-128, -16, 128, -16, 128, 16, -128, 16)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=924819521]
+position = Vector2(128, 800)
+
+[node name="GuardZone" type="Marker2D" parent="." unique_id=1340492526]
+position = Vector2(3072, 960)
+
+[node name="Guard" parent="GuardZone" unique_id=743605420 instance=ExtResource("3_2djvx")]
+
+[node name="ExitPoint" type="Marker2D" parent="." unique_id=1128300984]
+position = Vector2(3712, 960)
