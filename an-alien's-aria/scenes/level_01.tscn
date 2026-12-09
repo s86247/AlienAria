@@ -44,6 +44,7 @@ shape = SubResource("RectangleShape2D_3hgsd")
 disabled = true
 
 [node name="Player" parent="." unique_id=421321745 instance=ExtResource("1_bpt1m")]
+position = Vector2(188, -28)
 
 [node name="Boundaries" type="Node2D" parent="." unique_id=14605452]
 
@@ -91,6 +92,16 @@ shape = SubResource("RectangleShape2D_j60wy")
 [node name="Polygon2D" type="Polygon2D" parent="Geometry/Obstacle" unique_id=881757742]
 color = Color(0.66847456, 0.3769764, 0.6605104, 1)
 polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Platform_04" type="StaticBody2D" parent="Geometry" unique_id=1489306560]
+position = Vector2(129, 72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Platform_04" unique_id=1796501060]
+shape = SubResource("RectangleShape2D_bpt1m")
+
+[node name="Polygon2D" type="Polygon2D" parent="Geometry/Platform_04" unique_id=843333765]
+color = Color(0.7835983, 0.35342664, 0.2714287, 1)
+polygon = PackedVector2Array(-128, -16, 128, -16, 128, 16, -128, 16)
 
 [node name="Platform_01" type="StaticBody2D" parent="Geometry" unique_id=97282645]
 position = Vector2(1728, 880)
